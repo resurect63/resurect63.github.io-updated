@@ -1,0 +1,12 @@
+/* Project technology icons */
+.tech-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 8px 4px 0;
+  font-size: 0.82rem;
+}
+
+.tech-tag i {
+  font-size: 1.05rem;
+}

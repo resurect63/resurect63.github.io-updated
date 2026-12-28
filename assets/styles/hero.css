@@ -1,0 +1,48 @@
+/* ───────────── hero ───────────── */
+.hero { position: relative; z-index: 1; padding: 48px 0 0; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  align-items: center;
+  gap: 32px;
+}
+.hero-hello { color: var(--pink); font: 600 17px/1.2 var(--font-display); }
+.hero-title {
+  margin: 6px 0 22px -0.04em;
+  font-size: clamp(76px, 9vw + 8px, 136px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.hero-lead { max-width: 34em; color: var(--text-2); font-size: 18px; line-height: 1.7; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 32px; }
+.socials { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+.hero-art { position: relative; width: 100%; aspect-ratio: 1; }
+.hero-art .tree { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-art .avatar {
+  position: absolute;
+  /* matches AVATAR in scripts/generate-sakura.mjs: centre (300, 372), r 158, on a 600 box */
+  left: 23.667%; top: 35.667%; width: 52.667%; height: auto; aspect-ratio: 1;
+  border-radius: 50%;
+  outline: 6px solid var(--bg-1);
+  background: var(--bg-3);
+  object-fit: cover;
+}
+
+.bfly { position: absolute; width: 34px; pointer-events: none; }
+.bfly svg { width: 100%; height: auto; overflow: visible; }
+.bfly .b-body { fill: #3a2330; }
+.bfly-1 { left: 6%; top: 46%; width: 30px; }
+.bfly-2 { right: 3%; top: 70%; width: 24px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bfly-1 { animation: drift-a 14s ease-in-out infinite; }
+  .bfly-2 { animation: drift-b 17s ease-in-out infinite; }
+  .bfly .wing { transform-box: fill-box; transform-origin: right center; animation: flap 0.9s ease-in-out infinite alternate; }
+  .bfly-2 .wing { animation-duration: 1.1s; }
+}
+@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(0.35); } }
+@keyframes drift-a { 0%, 100% { transform: translate(0, 0) rotate(-8deg); } 50% { transform: translate(18px, -26px) rotate(6deg); } }
+@keyframes drift-b { 0%, 100% { transform: translate(0, 0) rotate(10deg); } 50% { transform: translate(-22px, -18px) rotate(-6deg); } }
+
